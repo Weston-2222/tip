@@ -2,7 +2,7 @@
 
 **Spare a little. Make my day.**
 
-以 Next.js 建置的個人加密貨幣收款頁。訪客可選擇網路、掃描 QR Code 或複製地址，再透過錢包或交易所轉帳。
+以 Next.js 建置的個人加密貨幣收款頁。提供 EVM、Solana、Bitcoin 三種地址，訪客可掃描 QR Code 或複製地址，再透過錢包或交易所轉帳。
 
 支援英文／繁體中文切換、深淺色主題與響應式排版。首次進入首頁時，瀏覽器首選語言為繁中則顯示繁中，其餘顯示英文；後續保留語言選擇。
 
@@ -29,7 +29,7 @@ pnpm dev
 | `recipients.solana`  | 公開 Solana 收款地址            |
 | `recipients.bitcoin` | 公開 Bitcoin 主網收款地址       |
 
-EVM 地址供 Base、Arbitrum One、OP Mainnet、Polygon PoS、Ethereum 共用；Solana 與 Bitcoin 使用各自的地址，Bitcoin 僅支援主網。未設定或格式無效的地址不會顯示對應網路。網路定義位於 [`src/lib/chains.ts`](src/lib/chains.ts)。
+介面提供 EVM、Solana、Bitcoin 三個選項。EVM 地址供 Ethereum、Base、Arbitrum One、OP Mainnet、Polygon PoS 共用，支援網路列於地址下方；Solana 與 Bitcoin 使用各自的地址，Bitcoin 僅支援主網。未設定或格式無效的地址不會顯示對應選項。地址類型定義位於 [`src/lib/chains.ts`](src/lib/chains.ts)。
 
 地址只經過本機基本格式檢查，頁面原樣顯示完整地址。QR Code 只包含地址，不指定幣種與金額；轉帳時在錢包或交易所選擇相同網路。
 
@@ -49,7 +49,7 @@ EVM 地址供 Base、Arbitrum One、OP Mainnet、Polygon PoS、Ethereum 共用�
 
 ## 瀏覽器資料
 
-Cookie 只保存首次判斷或手動選擇的語言，local storage 只用來保存主題。選擇網路與複製提示僅存在當前頁面。網站不收集姓名、留言或交易紀錄；不會存取訪客的錢包。
+Cookie 只保存首次判斷或手動選擇的語言，local storage 只用來保存主題。地址類型選擇與複製提示僅存在當前頁面。網站不收集姓名、留言或交易紀錄；不會存取訪客的錢包。
 
 ## 測試與建置
 
@@ -60,6 +60,6 @@ pnpm test:e2e
 pnpm build
 ```
 
-瀏覽器測試讀取同一份公開設定，檢查雙語切換、各網路的地址與複製結果、QR Code 顯示和手機排版，不涉及鏈上操作。
+瀏覽器測試讀取同一份公開設定，檢查雙語切換、三種地址的顯示與複製結果、QR Code 顯示和手機排版，不涉及鏈上操作。
 
 [產品規格](docs/PRODUCT_SPEC.md)

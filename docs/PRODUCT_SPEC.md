@@ -4,15 +4,15 @@
 
 ## 目標
 
-網站只提供擁有者的公開收款地址。訪客選擇網路，複製地址或掃描 QR Code，再自行到錢包／交易所轉帳。
+網站只提供公開收款地址。訪客選擇 EVM、Solana 或 Bitcoin，複製地址或掃描 QR Code，再到錢包／交易所選擇網路並轉帳。
 
 個人品牌採直接、自嘲的語氣：**I’m broke. Please send money.／我沒錢了。拜託，給我錢。** 搭配擁有者兩隻貓的原照去背貼紙，文案為「我負責沒錢，牠們負責可愛」。不打賞也歡迎看貓。
 
 ## 內容與操作
 
 - 品牌、顯示名稱、標語與簡短介紹。
-- 七個網路選項：Base、Arbitrum One、OP Mainnet、Polygon PoS、Ethereum、Solana、Bitcoin。
-- 五條 EVM 網路使用同一個已提供的 EVM 地址；Solana 與 Bitcoin 使用各自已提供的地址，Bitcoin 僅支援 BTC 主網地址。
+- 三個地址類型選項：EVM、Solana、Bitcoin，在桌面與手機均排列成一列。
+- EVM 只顯示一個地址，下方說明 Ethereum、Base、Arbitrum One、OP Mainnet、Polygon PoS 共用此地址；訪客在錢包或交易所選擇網路。Solana 與 Bitcoin 使用各自的地址，Bitcoin 僅支援 BTC 主網地址。
 - 完整地址、地址 QR Code、複製按鈕；複製失敗時提示手動選取。
 - 簡短提醒訪客使用相同網路，並在自己的錢包或交易所指定幣種與金額。
 - QR Code 只編碼原始地址。頁面不要求付款人提供任何資料。
@@ -35,14 +35,14 @@ Next.js + next-intl。首次進入無語言前綴的首頁時，依 `Accept-Lang
 
 沒有錢包 SDK、錢包偵測或連線、交易簽名／廣播、RPC、幣種或金額表單、交易所專用流程、餘額與費用查詢、付款紀錄、留言、資料庫、worker、Cron 或自訂 API。
 
-網站僅記住顯示語言與主題；網路選擇和複製提示只存在當前頁面。不儲存訪客地址、交易 ID 或付款狀態。
+網站僅記住顯示語言與主題；地址類型選擇和複製提示只存在當前頁面。不儲存訪客地址、交易 ID 或付款狀態。
 
 ## 設定與部署
 
 公開設定集中在 `src/config/site.ts`，隨程式一起納入 Git：顯示名稱 `name`、正式網址 `url`，以及 `recipients.evm`、`recipients.solana`、`recipients.bitcoin` 三個收款地址。本機與部署皆不需要 `.env` 或額外設定網站環境變數；修改設定檔後重新部署即可生效。收款地址原樣顯示，僅進行本機基本格式檢查，不連接區塊鏈驗證。
 
-部署平台為 Vercel，正式網域 `https://weston.tips`，由擁有者稍後自行部署與設定 DNS。
+部署平台為 Vercel，正式網域為 `https://weston.tips`。
 
 ## 驗證
 
-檢查各網路顯示、QR 與複製功能使用正確地址；中文／英文語言選擇、手機排版與主題可正常操作。確認瀏覽過程不發送自訂 API 或區塊鏈請求，不存取錢包 provider，正式建置不需要 RPC 或其他外部服務。
+檢查三個地址類型、各自的網路說明、QR 與複製功能使用正確地址；中文／英文語言選擇、手機排版與主題可正常操作。確認瀏覽過程不發送自訂 API 或區塊鏈請求，不存取錢包 provider，正式建置不需要 RPC 或其他外部服務。

@@ -44,36 +44,27 @@ describe('browser language negotiation', () => {
 
 const { evm: evmAddress, solana: solanaAddress, bitcoin: bitcoinAddress } = siteConfig.recipients;
 describe('receiving addresses', () => {
-  it('shows the EVM address on five networks and separate Solana and Bitcoin addresses', () => {
+  it('shows exactly one address each for EVM, Solana and Bitcoin', () => {
     const config = getPublicConfig();
-    expect(config.networks).toHaveLength(7);
-    expect(config.networks.find((network) => network.id === 'solana')?.address).toBe(solanaAddress);
-    expect(config.networks.find((network) => network.id === 'bitcoin')?.address).toBe(
-      bitcoinAddress,
-    );
-    const evm = config.networks.filter((network) => !['solana', 'bitcoin'].includes(network.id));
-    expect(evm.map((network) => network.id).sort()).toEqual([
-      'arbitrum',
-      'base',
-      'ethereum',
-      'optimism',
-      'polygon',
+    expect(config.addresses).toEqual([
+      { id: 'evm', name: 'EVM', address: evmAddress },
+      { id: 'solana', name: 'Solana', address: solanaAddress },
+      { id: 'bitcoin', name: 'Bitcoin', address: bitcoinAddress },
     ]);
-    expect(evm.every((network) => network.address === evmAddress)).toBe(true);
   });
   it('does not publish missing or invalid addresses', () => {
     const config = getPublicConfig({
       ...siteConfig,
       recipients: { evm: '', solana: 'invalid', bitcoin: '' },
     });
-    expect(config.networks).toEqual([]);
+    expect(config.addresses).toEqual([]);
   });
   it('can display Solana independently', () => {
     const config = getPublicConfig({
       ...siteConfig,
       recipients: { evm: '', solana: solanaAddress, bitcoin: '' },
     });
-    expect(config.networks.map((network) => network.id)).toEqual(['solana']);
+    expect(config.addresses.map((address) => address.id)).toEqual(['solana']);
   });
   it('rejects zero and malformed addresses locally', () => {
     expect(validRecipient('evm', `0x${'0'.repeat(40)}`)).toBe(false);

@@ -63,18 +63,16 @@ test('defaults to English when the first browser language is not Traditional Chi
   }
 });
 
-test('displays and copies the correct address for each network', async ({ page, context }) => {
+test('offers three address types and copies the correct address for each', async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/en');
-  for (const name of [
-    'Base',
-    'Arbitrum One',
-    'OP Mainnet',
-    'Polygon PoS',
-    'Ethereum',
-    'Solana',
-    'Bitcoin',
-  ]) {
+  const options = page.getByRole('group', { name: 'Choose an address type', exact: true });
+  await expect(options.getByRole('button')).toHaveCount(3);
+  for (const [index, name] of ['EVM', 'Solana', 'Bitcoin'].entries()) {
+    await expect(options.getByRole('button').nth(index)).toHaveAccessibleName(name);
     const address = name === 'Solana' ? solana : name === 'Bitcoin' ? bitcoin : evm;
     await page.getByRole('button', { name, exact: true }).click();
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
@@ -83,9 +81,15 @@ test('displays and copies the correct address for each network', async ({ page, 
     );
     await expect(page.locator('.address-details code')).toHaveText(address);
     await expect(
-      page.getByRole('img', { name: `Receiving address on ${name}`, exact: true }),
+      page.getByRole('img', { name: `${name} receiving address`, exact: true }),
     ).toBeVisible();
-    await expect(page.locator('.network-note')).toContainText(name);
+    if (name === 'EVM') {
+      for (const network of ['Ethereum', 'Base', 'Arbitrum One', 'OP Mainnet', 'Polygon PoS']) {
+        await expect(page.locator('.network-note')).toContainText(network);
+      }
+    } else {
+      await expect(page.locator('.network-note')).toContainText(name);
+    }
     await page.getByRole('button', { name: 'Copy address', exact: true }).click();
     await expect(page.getByRole('status')).toHaveText('Address copied!');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
@@ -203,12 +207,31 @@ for (const locale of ['en', 'zh-TW']) {
     });
     const page = await context.newPage();
     await page.goto(`/${locale}`);
+    const addressOptions = page.getByRole('group', {
+      name: locale === 'en' ? 'Choose an address type' : '選擇地址類型',
+      exact: true,
+    });
+    await expect(addressOptions.getByRole('button')).toHaveCount(3);
+    for (const [index, name] of ['EVM', 'Solana', 'Bitcoin'].entries()) {
+      await expect(addressOptions.getByRole('button').nth(index)).toHaveAccessibleName(name);
+    }
+    await expect(page.locator('.network-note')).toContainText('Ethereum');
     const trigger = page.getByRole('button', {
       name: locale === 'en' ? 'Language: English' : '語言: 繁體中文',
       exact: true,
     });
     for (const width of [320, 360, 390, 768, 1024]) {
       await page.setViewportSize({ width, height: 900 });
+      const buttons = await addressOptions.getByRole('button').all();
+      const first = await buttons[0].boundingBox();
+      for (const button of buttons) {
+        const box = await button.boundingBox();
+        expect(box!.y).toBeCloseTo(first!.y, 0);
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+        expect(await button.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(
+          true,
+        );
+      }
       await trigger.tap();
       const panel = page.locator('#language-options');
       await expect(panel).toBeVisible();

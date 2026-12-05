@@ -6,13 +6,13 @@ import { QRCodeSVG } from 'qrcode.react';
 import type { PublicConfig } from '@/lib/site';
 import { NetworkMark } from './network-mark';
 
-export function AddressCard({ networks }: { networks: PublicConfig['networks'] }) {
+export function AddressCard({ addresses }: { addresses: PublicConfig['addresses'] }) {
   const t = useTranslations();
-  const [selectedId, setSelectedId] = useState(networks[0]?.id);
+  const [selectedId, setSelectedId] = useState(addresses[0]?.id);
   const [copiedAddress, setCopiedAddress] = useState('');
   const [copyError, setCopyError] = useState('');
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const selected = networks.find((network) => network.id === selectedId) || networks[0];
+  const selected = addresses.find((address) => address.id === selectedId) || addresses[0];
   useEffect(() => () => clearTimeout(timer.current), []);
   async function copyAddress() {
     if (!selected) return;
@@ -36,24 +36,24 @@ export function AddressCard({ networks }: { networks: PublicConfig['networks'] }
       </div>
       {selected ? (
         <>
-          <p className="field-label" id="network-label">
-            {t('chooseNetwork')}
+          <p className="field-label" id="address-type-label">
+            {t('chooseAddress')}
           </p>
-          <div className="network-options" role="group" aria-labelledby="network-label">
-            {networks.map((network) => (
+          <div className="network-options" role="group" aria-labelledby="address-type-label">
+            {addresses.map((address) => (
               <button
-                key={network.id}
+                key={address.id}
                 type="button"
                 tabIndex={0}
-                aria-pressed={selected.id === network.id}
+                aria-pressed={selected.id === address.id}
                 onClick={() => {
-                  setSelectedId(network.id);
+                  setSelectedId(address.id);
                   setCopiedAddress('');
                   setCopyError('');
                 }}
               >
-                <NetworkMark id={network.id} size={22} />
-                <span>{network.name}</span>
+                <NetworkMark id={address.id} size={22} />
+                <span>{address.name}</span>
               </button>
             ))}
           </div>
@@ -86,13 +86,13 @@ export function AddressCard({ networks }: { networks: PublicConfig['networks'] }
                   : ''}
             </p>
           </div>
-          <p className="network-note">{t('networkNote', { network: selected.name })}</p>
+          <p className="network-note">{t(`${selected.id}Note`)}</p>
           <figure className="address-qr">
             <QRCodeSVG
               value={selected.address}
               size={156}
               marginSize={4}
-              title={t('qrLabel', { network: selected.name })}
+              title={t('qrLabel', { type: selected.name })}
             />
             <figcaption>
               <span className="qr-caption">{t('scanAddress')}</span>

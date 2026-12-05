@@ -1,12 +1,8 @@
 export type Family = 'evm' | 'solana' | 'bitcoin';
-export const networks: { id: string; name: string; family: Family }[] = [
-  { id: 'base', name: 'Base', family: 'evm' },
-  { id: 'solana', name: 'Solana', family: 'solana' },
-  { id: 'bitcoin', name: 'Bitcoin', family: 'bitcoin' },
-  { id: 'arbitrum', name: 'Arbitrum One', family: 'evm' },
-  { id: 'optimism', name: 'OP Mainnet', family: 'evm' },
-  { id: 'polygon', name: 'Polygon PoS', family: 'evm' },
-  { id: 'ethereum', name: 'Ethereum', family: 'evm' },
+export const addressTypes: { id: Family; name: string }[] = [
+  { id: 'evm', name: 'EVM' },
+  { id: 'solana', name: 'Solana' },
+  { id: 'bitcoin', name: 'Bitcoin' },
 ];
 
 // Basic local format checks only. Displaying an address never contacts a blockchain.

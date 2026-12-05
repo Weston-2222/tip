@@ -439,9 +439,9 @@ html[lang='zh-TW'] .hero-copy h1 {
   height: 100%;
   padding: 3px;
 }
-.network-base {
-  background: #2654ef;
-  color: white;
+.network-evm {
+  background: #30394d;
+  color: #d5dff5;
 }
 .network-solana {
   background: #201c2e;
@@ -450,22 +450,6 @@ html[lang='zh-TW'] .hero-copy h1 {
 .network-bitcoin {
   background: #f7931a;
   color: white;
-}
-.network-arbitrum {
-  background: #243547;
-  color: #9acced;
-}
-.network-optimism {
-  background: #c63d4a;
-  color: white;
-}
-.network-polygon {
-  background: #623d9b;
-  color: #e9d8ff;
-}
-.network-ethereum {
-  background: #30394d;
-  color: #d5dff5;
 }
 
 @media (hover: hover) {
@@ -499,9 +483,6 @@ html[lang='zh-TW'] .hero-copy h1 {
   .cat-stage {
     height: 240px;
   }
-  .network-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (max-width: 780px) {
   .page-shell {
@@ -533,9 +514,6 @@ html[lang='zh-TW'] .hero-copy h1 {
     max-width: none;
     margin-top: 16px;
     font-size: 13px;
-  }
-  .network-options {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 460px) {
@@ -578,10 +556,9 @@ html[lang='zh-TW'] .hero-copy h1 {
   .address-card {
     padding: 20px;
   }
-  .network-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .network-options button {
+    flex-direction: column;
+    gap: 4px;
     font-size: 13px;
   }
   .site-footer {

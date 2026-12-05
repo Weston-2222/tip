@@ -1,18 +1,16 @@
 import { siteConfig } from '@/config/site';
-import { networks, validRecipient } from './chains';
+import { addressTypes, validRecipient, type Family } from './chains';
 
 export type PublicConfig = {
   name: string;
-  networks: { id: string; name: string; address: string }[];
+  addresses: { id: Family; name: string; address: string }[];
 };
 export function getPublicConfig(config = siteConfig): PublicConfig {
   return {
     name: config.name,
-    networks: networks.flatMap((network) => {
-      const address = config.recipients[network.family].trim();
-      return validRecipient(network.family, address)
-        ? [{ id: network.id, name: network.name, address }]
-        : [];
+    addresses: addressTypes.flatMap((type) => {
+      const address = config.recipients[type.id].trim();
+      return validRecipient(type.id, address) ? [{ id: type.id, name: type.name, address }] : [];
     }),
   };
 }

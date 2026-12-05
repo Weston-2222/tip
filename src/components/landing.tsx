@@ -44,7 +44,7 @@ export async function Landing({ config }: { config: PublicConfig }) {
             <figcaption>{t('catCaption')}</figcaption>
           </figure>
         </section>
-        <AddressCard networks={config.networks} />
+        <AddressCard addresses={config.addresses} />
       </div>
       <Footer />
     </main>
