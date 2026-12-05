@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
-const evm = '0x1111111111111111111111111111111111111111';
-const solana = 'GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB';
-const bitcoin = 'bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4';
+import { siteConfig } from '../../src/config/site';
+const { evm, solana, bitcoin } = siteConfig.recipients;
 
 test('detects browser language once and remembers manual language changes', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'zh-TW' });

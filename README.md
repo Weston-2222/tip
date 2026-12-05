@@ -15,33 +15,35 @@ pnpm install
 pnpm dev
 ```
 
-開啟 [localhost:3000](http://localhost:3000)。本工作區已填入你的三個收款地址；不要覆蓋現有 `.env.local`。新的 checkout 才需要先執行 `cp .env.example .env.local`。
+開啟 [localhost:3000](http://localhost:3000)。收款地址已放在版本控制內的設定檔，不需要建立 `.env` 檔案。
 
 ## 只需這五項設定
 
-編輯 `.env.local`：
+編輯 [`src/config/site.ts`](src/config/site.ts)，與程式一起提交到 Git：
 
-```dotenv
-SITE_NAME=An internet stranger
-SITE_URL=https://weston.tips
-RECIPIENT_EVM=你的公開EVM收款地址
-RECIPIENT_SOLANA=你的公開Solana收款地址
-RECIPIENT_BTC=你的公開Bitcoin主網收款地址
-```
+| 欄位                 | 用途                                   |
+| -------------------- | -------------------------------------- |
+| `name`               | 網站顯示名稱                           |
+| `url`                | 正式網址，目前為 `https://weston.tips` |
+| `recipients.evm`     | 公開 EVM 收款地址                      |
+| `recipients.solana`  | 公開 Solana 收款地址                   |
+| `recipients.bitcoin` | 公開 Bitcoin 主網收款地址              |
 
 EVM 地址供 Base、Arbitrum One、OP Mainnet、Polygon PoS、Ethereum 共用；Solana 與 Bitcoin 各自使用自己的地址。Bitcoin 僅顯示 BTC 主網地址。沒有設定地址的生態不會顯示。網路名稱在 `src/lib/chains.ts`，不需要另外填啟用清單。
 
 地址只經過本機基本格式檢查，頁面原樣顯示完整地址。QR Code 只包含地址，不指定幣種與金額；轉帳時在錢包或交易所選擇相同網路。
 
-`.env.development.local` 將本機網址覆寫為 `http://localhost:3000`。英文與繁體中文文案統一放在 `messages/en.json`、`messages/zh-TW.json`。
+`url` 用於 canonical、sitemap 與網站 metadata；本機仍可從 `http://localhost:3000` 開啟，無需覆寫設定。英文與繁體中文文案統一放在 `messages/en.json`、`messages/zh-TW.json`。
 
 ## 部署
 
 部署平台為 Vercel，正式網域 `weston.tips`，由你稍後自行設定。
 
 1. 匯入專案，選擇 Next.js、Node.js 22，使用 `pnpm build` 建置。
-2. 在 Vercel 環境變數設定上方五項資料，`SITE_URL` 使用 `https://weston.tips`。
+2. 確認 `src/config/site.ts` 的名稱、正式網址與收款地址；不需要設定環境變數。
 3. 部署並綁定網域。
+
+之後修改設定檔、提交並推送 Git，再重新部署即可更新網站。
 
 不需要 RPC、資料庫、WalletConnect Project ID、worker 或 Cron。網站沒有錢包連線、簽名、發送交易、餘額查詢、手續費估算或付款查核，也沒有自訂 API 路由。
 
@@ -58,6 +60,6 @@ pnpm test:e2e
 pnpm build
 ```
 
-瀏覽器測試使用獨立測試地址，檢查雙語切換、各網路的地址與複製結果、QR Code 顯示和手機排版，不涉及鏈上操作。
+瀏覽器測試讀取同一份公開設定，檢查雙語切換、各網路的地址與複製結果、QR Code 顯示和手機排版，不涉及鏈上操作。
 
 [產品規格](docs/PRODUCT_SPEC.md)

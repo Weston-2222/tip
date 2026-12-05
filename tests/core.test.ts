@@ -1,4 +1,5 @@
-import { afterEach, describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
+import { siteConfig } from '@/config/site';
 import { negotiateLocale } from '@/i18n/locale';
 import { validRecipient } from '@/lib/chains';
 import { getPublicConfig } from '@/lib/site';
@@ -41,15 +42,9 @@ describe('browser language negotiation', () => {
   });
 });
 
-afterEach(() => vi.unstubAllEnvs());
-const evmAddress = '0xCad4E0e8da555d0797a58e6E336BdC98E0F0a7f7';
-const solanaAddress = '4quZAXnJJTSGttHrgYDRBgmjqbePuVvj9gQ97yXRq1bd';
-const bitcoinAddress = 'bc1q5dyakjlhszj6y8y6kak0q5nvs6n04wn2pa9w3q';
+const { evm: evmAddress, solana: solanaAddress, bitcoin: bitcoinAddress } = siteConfig.recipients;
 describe('receiving addresses', () => {
   it('shows the EVM address on five networks and separate Solana and Bitcoin addresses', () => {
-    vi.stubEnv('RECIPIENT_EVM', evmAddress);
-    vi.stubEnv('RECIPIENT_SOLANA', solanaAddress);
-    vi.stubEnv('RECIPIENT_BTC', bitcoinAddress);
     const config = getPublicConfig();
     expect(config.networks).toHaveLength(7);
     expect(config.networks.find((network) => network.id === 'solana')?.address).toBe(solanaAddress);
@@ -67,16 +62,18 @@ describe('receiving addresses', () => {
     expect(evm.every((network) => network.address === evmAddress)).toBe(true);
   });
   it('does not publish missing or invalid addresses', () => {
-    vi.stubEnv('RECIPIENT_EVM', '');
-    vi.stubEnv('RECIPIENT_SOLANA', 'invalid');
-    vi.stubEnv('RECIPIENT_BTC', '');
-    expect(getPublicConfig().networks).toEqual([]);
+    const config = getPublicConfig({
+      ...siteConfig,
+      recipients: { evm: '', solana: 'invalid', bitcoin: '' },
+    });
+    expect(config.networks).toEqual([]);
   });
   it('can display Solana independently', () => {
-    vi.stubEnv('RECIPIENT_EVM', '');
-    vi.stubEnv('RECIPIENT_SOLANA', solanaAddress);
-    vi.stubEnv('RECIPIENT_BTC', '');
-    expect(getPublicConfig().networks.map((network) => network.id)).toEqual(['solana']);
+    const config = getPublicConfig({
+      ...siteConfig,
+      recipients: { evm: '', solana: solanaAddress, bitcoin: '' },
+    });
+    expect(config.networks.map((network) => network.id)).toEqual(['solana']);
   });
   it('rejects zero and malformed addresses locally', () => {
     expect(validRecipient('evm', `0x${'0'.repeat(40)}`)).toBe(false);

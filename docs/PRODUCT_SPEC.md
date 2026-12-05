@@ -39,7 +39,7 @@ Next.js + next-intl。首次進入無語言前綴的首頁時，依 `Accept-Lang
 
 ## 設定與部署
 
-只有五個設定：`SITE_NAME`、`SITE_URL`、`RECIPIENT_EVM`、`RECIPIENT_SOLANA`、`RECIPIENT_BTC`。收款地址原樣顯示，僅進行本機基本格式檢查，不連接區塊鏈驗證。
+公開設定集中在 `src/config/site.ts`，隨程式一起納入 Git：顯示名稱 `name`、正式網址 `url`，以及 `recipients.evm`、`recipients.solana`、`recipients.bitcoin` 三個收款地址。本機與部署皆不需要 `.env` 或額外設定網站環境變數；修改設定檔後重新部署即可生效。收款地址原樣顯示，僅進行本機基本格式檢查，不連接區塊鏈驗證。
 
 部署平台為 Vercel，正式網域 `https://weston.tips`，由擁有者稍後自行部署與設定 DNS。
 
